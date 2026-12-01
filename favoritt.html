@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gruppas Favoritt</title>
+    <link rel="stylesheet" href="styles/favoritt.css">
+</head>
+
+<body>
+
+  <div class="bolge-venstre" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="bolge-hoyre" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+    <!-- NAVIGASJON -->
+    <header>
+        <nav class="navbar" aria-label="Hovednavigasjon">
+            <a href="index.html" class="hjem-knapp" aria-current="page">
+                <span class="hjem-icon" aria-hidden="true">⌂</span>
+                HJEM
+            </a>
+            <div class="nav-lenker">
+                <a href="tidslinje.html">HANS LIV</a>
+                <a href="kunstgalleri.html">KUNSTGALLERI</a>
+                <a href="folelser.html">FØLELSER OG EKSPRESJONISME</a>
+                <a href="arv.html">MUNCHS ARV</a>
+                <a href="favoritt.html">FAVORITT</a>
+            </div>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- OVERSKRIFT OG INTRODUKSJON -->
+        <section class="intro">
+            <h1>Gruppas Favoritt</h1>
+            <p>
+                Vi har valgt Skrik og Madonna som våre favoritter
+                blant Edvard Munchs kunstverk. Begge maleriene
+                uttrykker sterke følelser på forskjellige måter.
+            </p>
+        </section>
+
+        <!-- FELLES YTRE RAMME -->
+        <div class="favoritt-ramme">
+
+            <!-- FLEXBOKSER -->
+            <div class="favoritt-container">
+
+                <!-- SKRIK -->
+                <article class="favoritt-kort">
+                    <h2>Skrik</h2>
+
+                    <div class="kort-innhold">
+                        <img src="bilder/skrik.jpg"
+                             alt="Skrik av Edvard Munch"
+                             class="favoritt-bilde">
+
+                        <div class="forklaring">
+                            <h3>Forklaring</h3>
+                            <p>
+                                Skrik er et av Munchs mest kjente
+                                kunstverk. Maleriet uttrykker angst,
+                                uro og sterke menneskelige følelser
+                                gjennom farger og bølgende linjer.
+                            </p>
+                        </div>
+                    </div>
+
+                    <a href="#skrik-info" class="favoritt-knapp">
+                        Les mer
+                    </a>
+                </article>
+
+                <!-- MADONNA -->
+                <article class="favoritt-kort">
+                    <h2>Madonna</h2>
+
+                    <div class="kort-innhold">
+                        <img src="bilder/madonna.jpg"
+                             alt="Madonna av Edvard Munch"
+                             class="favoritt-bilde">
+
+                        <div class="forklaring">
+                            <h3>Forklaring</h3>
+                            <p>
+                                Madonna er et kunstverk som
+                                utforsker kjærlighet, liv og død.
+                                Munch bruker farger og former
+                                til å skape en mystisk stemning.
+                            </p>
+                        </div>
+                    </div>
+
+                    <a href="#madonna-info" class="favoritt-knapp">
+                        Les mer
+                    </a>
+                </article>
+
+            </div>
+
+            <!-- OPPSUMMERING INNENFOR SAMME RAMME -->
+            <section class="oppsummering">
+                <h2>Oppsummering</h2>
+                <p>
+                    Vi valgte Skrik og Madonna fordi begge
+                    kunstverkene viser hvordan Edvard Munch
+                    brukte kunsten til å uttrykke menneskelige
+                    følelser. Skrik viser angst og uro, mens
+                    Madonna utforsker kjærlighet og livets
+                    mysterier. Begge viser Munchs unike kunststil.
+                </p>
+            </section>
+
+        </div>
+
+        <!-- MER INFORMASJON OM SKRIK -->
+        <section class="ekstra-info" id="skrik-info">
+            <h2>Mer om Skrik</h2>
+            <p>
+                Den første malte versjonen av Skrik ble laget
+                i 1893. Kunstverket er kjent for sine sterke
+                farger, bølgende linjer og uttrykksfulle figur.
+                Det har blitt et symbol på menneskelig angst.
+            </p>
+        </section>
+
+        <!-- MER INFORMASJON OM MADONNA -->
+        <section class="ekstra-info" id="madonna-info">
+            <h2>Mer om Madonna</h2>
+            <p>
+                Edvard Munch laget flere versjoner av Madonna
+                på 1890-tallet. Kunstverket utforsker temaer
+                knyttet til kjærlighet, liv og død.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>
+            Kilde: Munch.no | Nasjonalmuseet / Edvard Munch og "Skrik" i Nasjonalmuseet
+        </span>
+        <span>
+            EDVARD MUNCH / 1863–1944
+        </span>
+    </footer>
+
+</body>
+</html>

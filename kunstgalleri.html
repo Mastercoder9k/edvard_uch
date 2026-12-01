@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunstgalleri Edvard Munch</title>
+    <link rel="stylesheet" href="styles/kunstgalleri.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Hovednavigasjon">
+            <a href="index.html" class="hjem-knapp" aria-current="page">
+                <span class="hjem-icon" aria-hidden="true">⌂</span>
+                HJEM
+            </a>
+            <div class="nav-lenker">
+                <a href="tidslinje.html">HANS LIV</a>
+                <a href="kunstgalleri.html">KUNSTGALLERI</a>
+                <a href="folelser.html">FØLELSER OG EKSPRESJONISME</a>
+                <a href="arv.html">MUNCHS ARV</a>
+                <a href="favoritt.html">FAVORITT</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="galleri-side">
+            <header class="seksjons-topp">
+                <h1>Et blikk inn i Munchs kunst.</h1>
+                <p class="intro-tekst">
+                    Utforsk noen av Edvard Munchs mest kjente verk.
+                </p>
+            </header>
+
+            <!-- KI-støtte ble brukt til å utforske hvordan hovedverket kan presenteres sammen med CSS-animasjonen. -->
+            <section class="hovedverk" aria-labelledby="skrik-tittel">
+                <div class="hovedverk-bilde">
+                    <img src="bilder/skrik.jpg" alt="Edvard Munchs maleri Skrik">
+                </div>
+
+                <div class="hovedverk-info">
+                    <p class="overtekst">ET AV MUNCHS MEST KJENTE VERK</p>
+                    <h2 id="skrik-tittel">Skrik</h2>
+                    <p>
+                        Munchs <span class="kunst-tittel">Skrik</span> viser et menneske fanget i angst og uro.
+                        Den blodrøde himmelen og det bølgende landskapet gjør det nesten
+                        som om hele naturen roper. Munch laget fem versjoner av det
+                        ikoniske motivet, som fortsatt berører mennesker verden over.
+                    </p>
+                    <p class="kilde">
+                        Kilde: Kirkholt, Tore: «Skrik – maleri» i Store norske
+                        leksikon på snl.no. Hentet 25. november 2026.
+                    </p>
+                    <a class="tekst-lenke" href="#flere-verk">
+                        Utforsk flere verk <span aria-hidden="true">↘</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="flere-verk" id="flere-verk" aria-labelledby="flere-verk-tittel">
+                <header class="verk-overskrift">
+                    <p class="overtekst">FLERE VERK</p>
+                    <h2 id="flere-verk-tittel">Mennesker, liv og følelser.</h2>
+                </header>
+
+                <!-- KI-støtte ble brukt til å utforske en HTML- og CSS-løsning for å vise og skjule verkstekst uten JavaScript. -->
+                <div class="verk-liste">
+                    <article class="kunstverk">
+                        <div class="kunstverk-bilde">
+                            <img src="bilder/madonna.jpg" alt="Edvard Munchs maleri Madonna">
+                        </div>
+                        <p class="verk-nummer">01 / MALERI</p>
+                        <h3>Madonna</h3>
+
+                        <input class="les-mer-bryter" type="checkbox" id="les-mer-madonna">
+                        <label class="les-mer-knapp" for="les-mer-madonna">Les mer</label>
+                        <div class="les-mer-tekst">
+                            <p>
+                                Edvard Munchs <span class="kunst-tittel">Madonna</span> viser en kvinne i et øyeblikk
+                                av hengivenhet, kjærlighet og sårbarhet. Den røde glorien
+                                rundt hodet kan symbolisere både lidenskap, blod og
+                                religiøsitet. Munch laget flere versjoner av motivet, som
+                                ble en del av kunstserien <span class="kunst-tittel">Livsfrisen</span>. Maleriet
+                                rommer både livets skjønnhet og en stille påminnelse om
+                                døden.
+                            </p>
+                            <p class="kilde">
+                                Kilde: «Madonna – maleri», Store norske leksikon.
+                                Hentet 25. november 2026.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="kunstverk">
+                        <div class="kunstverk-bilde">
+                            <img src="bilder/broen.jpg" alt="Edvard Munchs maleri Pikene på broen">
+                        </div>
+                        <p class="verk-nummer">02 / MALERI</p>
+                        <h3>Pikene på broen</h3>
+
+                        <input class="les-mer-bryter" type="checkbox" id="les-mer-pikene">
+                        <label class="les-mer-knapp" for="les-mer-pikene">Les mer</label>
+                        <div class="les-mer-tekst">
+                            <p>
+                                Edvard Munchs <span class="kunst-tittel">Pikene på broen</span> viser tre unge jenter
+                                som lener seg mot et rekkverk i Åsgårdstrand. Den stille
+                                sommerkvelden og de sterke fargene gir bildet en drømmende
+                                og litt gåtefull stemning. Munch vendte tilbake til motivet
+                                mange ganger og laget flere versjoner i både maleri og
+                                grafikk.
+                            </p>
+                            <p class="kilde">
+                                Kilde: «Pikene på broen – maleri», Store norske leksikon.
+                                Hentet 25. november 2026.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="kunstverk">
+                        <div class="kunstverk-bilde">
+                            <img src="bilder/livetsdans.jpg" alt="Edvard Munchs maleri Livets dans">
+                        </div>
+                        <p class="verk-nummer">03 / MALERI</p>
+                        <h3>Livets dans</h3>
+
+                        <input class="les-mer-bryter" type="checkbox" id="les-mer-livets-dans">
+                        <label class="les-mer-knapp" for="les-mer-livets-dans">Les mer</label>
+                        <div class="les-mer-tekst">
+                            <p>
+                                Edvard Munchs <span class="kunst-tittel">Livets dans</span> viser par som danser i
+                                den lyse sommernatten ved Åsgårdstrand. I sentrum slynger
+                                en kvinne i rød kjole seg rundt dansepartneren, mens
+                                kvinnene i hvitt og svart kan symbolisere livets ulike
+                                stadier. Maleriet blir en poetisk fortelling om kjærlighet,
+                                ungdom og tidens gang.
+                            </p>
+                            <p class="kilde">Kilde: Nasjonalmuseet.</p>
+                        </div>
+                    </article>
+
+                    <a class="tekst-lenke" href="folelser.html">
+                        Gå videre inn i Munchs følelsesverden
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- KI-støtte ble brukt til å vurdere den semantiske plasseringen av kilder og bunntekst. -->
+            <footer class="side-bunn">
+                <p>
+                    Kilde: Store norske leksikon (2026), «Edvard Munch – maler og grafiker»,
+                    skrevet av Tore Kirkholt.
+                </p>
+                <p>EDVARD MUNCH / 1863–1944</p>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>
