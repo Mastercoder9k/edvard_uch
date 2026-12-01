@@ -1,0 +1,699 @@
+/* Fargestandard */
+:root {
+    --papirbeige: #DFD5C5;
+    --mork-brungra: #403A35;
+    --stovet-brun: #7F6B61;
+    --bronse: #A78A60;
+    --beigegra: #B8AA98;
+    --terrakotta: #7F4336;
+}
+
+/* Grunnleggende styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--papirbeige);
+    color: var(--mork-brungra);
+}
+
+/* Navigasjon */
+.navbar {
+    position: relative;
+    width: 100%;
+    min-height: 75px;
+    padding: 12px 20px;
+    background-color: var(--papirbeige);
+    border-bottom: 1px solid var(--beigegra);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hjem-knapp {
+    position: absolute;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border: 1px solid var(--terrakotta);
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--terrakotta);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.hjem-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.hjem-knapp:hover {
+    background-color: var(--terrakotta);
+    color: var(--papirbeige);
+    transform: translateY(-2px);
+}
+
+.nav-lenker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-left: 120px;
+}
+
+.nav-lenker a {
+    text-decoration: none;
+    color: var(--mork-brungra);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.nav-lenker a:hover,
+.nav-lenker a:focus-visible {
+    color: var(--terrakotta);
+    border-bottom-color: var(--terrakotta);
+}
+
+/* Del 1 - Forside */
+
+.hoved {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 75px);
+    padding: 70px 25px 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Museumsramme */
+
+/*
+   KI: Fikk hjelp til å utvikle en dekorativ ramme
+   inspirert av kunstmuseer.
+   Etter testing ble designet
+   videreutviklet med en bevegelig linje langs rammen.
+*/
+
+.museum-ramme {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    bottom: 24px;
+    left: 28px;
+    border: 1px solid var(--bronse);
+
+    background:
+        linear-gradient(var(--terrakotta), var(--terrakotta))
+        left top / 35px 2px no-repeat,
+
+        linear-gradient(var(--terrakotta), var(--terrakotta))
+        left top / 2px 35px no-repeat,
+
+        linear-gradient(var(--terrakotta), var(--terrakotta))
+        right bottom / 35px 2px no-repeat,
+
+        linear-gradient(var(--terrakotta), var(--terrakotta))
+        right bottom / 2px 35px no-repeat;
+
+    animation: rammeInn 1.5s ease both;
+}
+
+/* Museumsetiketter */
+
+.museum-etikett,
+.museum-nummer,
+.museum-tema,
+.museum-land {
+    position: absolute;
+    font-size: 10px;
+    letter-spacing: 2px;
+    animation: rammeInn 1.5s ease both;
+}
+
+.museum-etikett {
+    top: 42px;
+    left: 48px;
+}
+
+.museum-nummer {
+    top: 42px;
+    right: 48px;
+}
+
+.museum-tema {
+    bottom: 42px;
+    left: 48px;
+}
+
+.museum-land {
+    bottom: 42px;
+    right: 48px;
+}
+
+.museum-aar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(150px, 25vw, 360px);
+    opacity: 0.04;
+}
+
+/* Bevegelig linje langs rammen */
+
+/*
+   KI: Fikk hjelp til å lage animasjonen rundt rammen.
+   Etter testing oppdaget jeg at linjen ble for tykk
+   i hjørnene. Jeg ba derfor KI dele animasjonen opp
+   i fire separate linjer med konstant tykkelse.
+*/
+
+.ramme-topp,
+.ramme-hoyre,
+.ramme-bunn,
+.ramme-venstre {
+    position: absolute;
+    background-color: var(--terrakotta);
+}
+
+.ramme-topp {
+    top: 0;
+    height: 3px;
+    animation: rammeTopp 16s linear infinite;
+}
+
+.ramme-hoyre {
+    right: 0;
+    width: 3px;
+    animation: rammeHoyre 16s linear infinite;
+}
+
+.ramme-bunn {
+    bottom: 0;
+    height: 3px;
+    animation: rammeBunn 16s linear infinite;
+}
+
+.ramme-venstre {
+    left: 0;
+    width: 3px;
+    animation: rammeVenstre 16s linear infinite;
+}
+
+/* Hovedinnhold */
+
+.hoved-innhold {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+}
+
+.over-tekst {
+    margin-bottom: 22px;
+    font-size: clamp(12px, 1.4vw, 17px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    animation: tekstOpp 0.9s ease both;
+}
+
+.hovedtittel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(44px, 6vw, 85px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.hovedtittel span {
+    animation: tekstOpp 1s ease both;
+}
+
+.hovedtittel span:first-child {
+    animation-delay: 0.15s;
+}
+
+.hovedtittel span:last-child {
+    color: var(--terrakotta);
+    animation-delay: 0.3s;
+}
+
+.dekor-linje {
+    width: 0;
+    height: 2px;
+    background-color: var(--bronse);
+    margin: 25px auto;
+    animation: linjeVokser 1.2s ease 0.7s forwards;
+}
+
+.edvard-aar {
+    margin-top: 25px;
+    font-size: clamp(12px, 1.5vw, 18px);
+    letter-spacing: 2px;
+    animation: tekstOpp 1s ease 0.5s both;
+}
+
+/* Scrollpil */
+
+.scroll-ned {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--mork-brungra);
+    font-size: 11px;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.scroll-pil {
+    font-size: 35px;
+    font-weight: 300;
+    line-height: 1;
+    animation: pilOppNed 1.8s ease-in-out infinite;
+}
+
+.scroll-ned:hover {
+    color: var(--terrakotta);
+}
+
+/* Del 2 - Mennesket bak kunsten */
+
+.munch-intro {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 9% 30px;
+    background-color: #E8E0D4;
+    overflow: hidden;
+}
+
+.intro-topp {
+    max-width: 1150px;
+    margin: 0 auto 30px;
+}
+
+.intro-etikett {
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--terrakotta);
+}
+
+.intro-topp h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.intro-linje {
+    width: 100%;
+    height: 1px;
+    background-color: var(--bronse);
+}
+
+/*
+   KI: Fikk hjelp til å justere Grid-layouten.
+   Etter testing endret jeg det til mindre avstand mellom
+   boksene og lik høyde på bilderammen og faktaboksen.
+*/
+
+.intro-innhold {
+    max-width: 1150px;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+    gap: 50px;
+    margin: 0 auto;
+}
+
+/* Kunstverk */
+
+.intro-portrett {
+    max-width: 320px;
+}
+
+.portrett-ramme {
+    width: 100%;
+    height: 390px;
+    overflow: hidden;
+    border: 1px solid var(--bronse);
+    border-radius: 8px;
+    padding: 10px;
+    background-color: var(--papirbeige);
+    box-shadow: 8px 12px 25px rgba(64, 58, 53, 0.12);
+    transition: border-color 0.6s ease,
+                box-shadow 0.6s ease;
+}
+
+.portrett-bilde {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: grayscale(100%);
+    transition: filter 1.2s ease;
+}
+
+.portrett-ramme:hover {
+    border-color: var(--terrakotta);
+    box-shadow: 12px 16px 30px rgba(64, 58, 53, 0.2);
+}
+
+/*
+   KI: Fikk hjelp til å lage en hover-effekt som gir bilde farger,
+    men KI hadde gjort at bildets størrelse også endret seg
+    Etter testing endret jeg derfor koden slik at kun fargen endres.
+*/
+
+.portrett-ramme:hover .portrett-bilde,
+.portrett-ramme:focus .portrett-bilde {
+    filter: grayscale(0%);
+}
+
+.portrett-tekst {
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.bilde-hint {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Faktaboks */
+
+.intro-fakta {
+    width: 100%;
+    height: 390px;
+    padding: 30px 35px;
+    border: 1px solid var(--beigegra);
+    border-radius: 8px;
+    background-color: var(--papirbeige);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fakta-etikett {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--terrakotta);
+    margin-bottom: 15px;
+}
+
+.intro-fakta h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.fakta-tekst {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+/* Utforsk hans liv */
+
+.intro-lenke {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 20px;
+    margin-top: 15px;
+    padding: 12px 22px;
+    border: 1px solid var(--terrakotta);
+    border-radius: 30px;
+    background-color: transparent;
+    color: var(--terrakotta);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: background-color 0.4s ease,
+                color 0.4s ease,
+                transform 0.4s ease,
+                border-radius 0.4s ease;
+}
+
+.intro-lenke:hover {
+    background-color: var(--terrakotta);
+    color: var(--papirbeige);
+    border-radius: 8px;
+    transform: translateY(-3px);
+}
+
+.intro-lenke span {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.intro-lenke:hover span {
+    transform: translate(3px, -3px);
+}
+
+/* Kildehenvisning */
+
+footer {
+    max-width: 1150px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 20px auto 0;
+    padding-top: 15px;
+    border-top: 1px solid var(--beigegra);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* Tastaturnavigasjon */
+
+a:focus-visible,
+.portrett-ramme:focus-visible {
+    box-shadow: 0 0 0 3px var(--terrakotta);
+}
+
+/* Animasjon ved klikk på scrollpilen */
+
+/*
+   KI: Fikk hjelp til å bruke :target for å
+   aktivere animasjoner ved navigasjon til
+   neste del av nettsiden
+*/
+
+.munch-intro:target .intro-topp {
+    animation: introOpp 0.7s ease both;
+}
+
+.munch-intro:target .intro-portrett,
+.munch-intro:target .intro-fakta {
+    animation: introOpp 0.9s ease 0.1s both;
+}
+
+.munch-intro:target .intro-linje {
+    animation: tegnIntroLinje 0.9s ease both;
+}
+
+/* Keyframes */
+
+@keyframes tekstOpp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pilOppNed {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(12px);
+    }
+}
+
+@keyframes linjeVokser {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 120px;
+    }
+}
+
+@keyframes rammeInn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes introOpp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes tegnIntroLinje {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* Keyframes for museumsrammen */
+
+@keyframes rammeTopp {
+    0% {
+        left: 0;
+        width: 60px;
+    }
+
+    32% {
+        left: calc(100% - 60px);
+        width: 60px;
+    }
+
+    34% {
+        left: 100%;
+        width: 0;
+    }
+
+    98% {
+        left: 0;
+        width: 0;
+    }
+
+    100% {
+        left: 0;
+        width: 60px;
+    }
+}
+
+@keyframes rammeHoyre {
+    0%, 32% {
+        top: 0;
+        height: 0;
+    }
+
+    34% {
+        top: 0;
+        height: 60px;
+    }
+
+    48% {
+        top: calc(100% - 60px);
+        height: 60px;
+    }
+
+    50%, 100% {
+        top: 100%;
+        height: 0;
+    }
+}
+
+@keyframes rammeBunn {
+    0%, 48% {
+        right: 0;
+        width: 0;
+    }
+
+    50% {
+        right: 0;
+        width: 60px;
+    }
+
+    82% {
+        right: calc(100% - 60px);
+        width: 60px;
+    }
+
+    84%, 100% {
+        right: 100%;
+        width: 0;
+    }
+}
+
+@keyframes rammeVenstre {
+    0%, 82% {
+        bottom: 0;
+        height: 0;
+    }
+
+    84% {
+        bottom: 0;
+        height: 60px;
+    }
+
+    98% {
+        bottom: calc(100% - 60px);
+        height: 60px;
+    }
+
+    100% {
+        bottom: 100%;
+        height: 0;
+    }
+}

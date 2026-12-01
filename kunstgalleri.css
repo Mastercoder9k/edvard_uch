@@ -1,0 +1,404 @@
+/* Fargestandard */
+:root {
+    --papirbeige: #DFD5C5;
+    --mork-brungra: #403A35;
+    --stovet-brun: #7F6B61;
+    --bronse: #A78A60;
+    --beigegra: #B8AA98;
+    --terrakotta: #7F4336;
+}
+
+/* Grunnleggende styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--papirbeige);
+    color: var(--mork-brungra);
+}
+
+/* Navigasjon */
+.navbar {
+    position: relative;
+    width: 100%;
+    min-height: 75px;
+    padding: 12px 20px;
+    background-color: var(--papirbeige);
+    border-bottom: 1px solid var(--beigegra);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hjem-knapp {
+    position: absolute;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border: 1px solid var(--terrakotta);
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--terrakotta);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.hjem-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.hjem-knapp:hover {
+    background-color: var(--terrakotta);
+    color: var(--papirbeige);
+    transform: translateY(-2px);
+}
+
+.nav-lenker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-left: 120px;
+}
+
+.nav-lenker a {
+    text-decoration: none;
+    color: var(--mork-brungra);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.nav-lenker a:hover,
+.nav-lenker a:focus-visible {
+    color: var(--terrakotta);
+    border-bottom-color: var(--terrakotta);
+}
+
+/* Bredde og plassering for hovedinnholdet */
+.galleri-side {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 24px;
+}
+
+/* Avstand og skillelinje under introduksjonen */
+.seksjons-topp {
+    padding-bottom: 24px;
+    border-bottom: 1px solid #b9a991;
+}
+
+/* Stil for små overskrifter og nummeretiketter */
+.overtekst,
+.verk-nummer {
+    color: #8a493b;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Felles stil for overskrifter */
+h1,
+h2,
+h3 {
+    color: #3e3935;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+/* Sidens hovedoverskrift */
+h1 {
+    margin: 12px 0;
+    font-size: 58px;
+}
+
+/* Introduksjonsteksten */
+.intro-tekst {
+    max-width: 600px;
+    color: #716052;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* Todelt oppsett for Skrik-bildet og informasjonen */
+.hovedverk {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 36px;
+    margin: 36px 0 70px;
+}
+
+/* Rammer og plassering for bildene */
+.hovedverk-bilde,
+.kunstverk-bilde {
+    position: relative;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    min-height: 280px;
+    padding: 20px;
+    border: 1px solid #9b7457;
+    border-radius: 4px;
+    background-color: #ddd2c1;
+    box-shadow:
+        inset 0 0 0 7px #e8dfd1,
+        inset 0 0 0 8px #b9a991;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Høyde på rammen rundt hovedbildet */
+.hovedverk-bilde {
+    min-height: 360px;
+}
+
+/* Stil og plassering for informasjonen om hovedverket */
+.hovedverk-info {
+    align-self: center;
+    padding: 32px;
+    border: 1px solid #c8b9a4;
+    border-radius: 4px;
+    line-height: 1.7;
+}
+
+/* Overskrifter ved hovedverket og verklisten */
+.hovedverk-info h2,
+.verk-overskrift h2 {
+    margin: 8px 0 18px;
+    font-size: 40px;
+}
+
+/* Beskrivelsen av Skrik */
+.hovedverk-info > p:not(.overtekst):not(.kilde) {
+    max-width: 60ch;
+    margin: 16px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #51443b;
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+/* Farge på kunsttitler i beskrivelsene */
+.kunst-tittel {
+    color: #8a493b;
+}
+
+/* Kildetekst */
+.kilde {
+    max-width: 60ch;
+    margin-top: 18px;
+    color: #796b5e;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Lenken ned til flere verk */
+.tekst-lenke {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 18px;
+    border: 1px solid #8a493b;
+    border-radius: 24px;
+    color: #8a493b;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.tekst-lenke:hover {
+    color: #e8dfd1;
+    background-color: #8a493b;
+}
+
+/* Skillelinje og avstand før delen med flere verk */
+.flere-verk {
+    padding-top: 30px;
+    border-top: 1px solid #b9a991;
+}
+
+/* Plasserer kunstverkene i tre kolonner */
+.verk-liste {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 30px;
+}
+
+/* Avstand og linje under hvert kunstverk */
+.kunstverk {
+    padding-bottom: 24px;
+    border-bottom: 1px solid #b9a991;
+}
+
+/* Stil på titlene til kunstverkene */
+.kunstverk h3 {
+    margin: 18px 0 12px;
+    color: #51443b;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: normal;
+    line-height: 1.25;
+    transition: color 0.3s ease;
+}
+
+.kunstverk h3:hover {
+    color: #8a493b;
+}
+
+/* Skjuler avkrysningsfeltet visuelt, men lar det fortsatt kunne brukes */
+.les-mer-bryter {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* Utseende og overgang for «Les mer»-etiketten */
+.les-mer-knapp {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 0;
+    color: #8a493b;
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.les-mer-knapp:hover {
+    color: #3e3935;
+}
+
+/* Viser synlig fokus rundt «Les mer» når det brukes med tastatur */
+.les-mer-bryter:focus-visible + .les-mer-knapp {
+    box-shadow: 0 0 0 2px #8a493b;
+}
+
+/* Skjuler verksteksten til brukeren åpner den */
+.les-mer-tekst {
+    display: none;
+}
+
+/* Viser verksteksten når avkrysningsfeltet er valgt */
+.les-mer-bryter:checked ~ .les-mer-tekst {
+    display: block;
+}
+
+/* Tekst i den åpne «Les mer»-delen */
+.les-mer-tekst p {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #51443b;
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+/* Kilder i den åpne «Les mer»-delen */
+.les-mer-tekst .kilde {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #c8b9a4;
+}
+
+/* Synlig tastaturfokus på lenker */
+a:focus-visible {
+    box-shadow: 0 0 0 2px #8a493b;
+}
+
+/* Oppsett for bunnteksten */
+.side-bunn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 60px;
+    padding: 18px 0;
+    border-top: 1px solid #b9a991;
+    font-size: 12px;
+}
+
+/* Dempet stil på kilden i bunnteksten */
+.side-bunn p:first-child {
+    color: #796b5e;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Stil på den siste teksten i bunnteksten */
+.side-bunn p:last-child {
+    color: #8a493b;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-align: right;
+}
+
+/* Inngangsanimasjon for hovedverket og kunstkortene */
+.hovedverk,
+.kunstverk {
+    animation: rolig-visning 0.8s ease both;
+}
+
+/* KI-støtte ble brukt til å utforske inngangsanimasjonen med keyframes */
+@keyframes rolig-visning {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Plassering av bildene inni rammene */
+.hovedverk-bilde img,
+.kunstverk-bilde img {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    display: block;
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* KI-støtte ble brukt til å utforske zoom-effekten med keyframes på alle verkbildene */
+.hovedverk-bilde img,
+.kunstverk-bilde img {
+    animation: rolig-zoom 7s ease-in-out infinite alternate;
+}
+
+/* Rolig zoom inn og ut på bildene */
+@keyframes rolig-zoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.18);
+    }
+}
+
+/* Holder kildeteksten i «Les mer» liten og tydelig */
+.les-mer-tekst p.kilde {
+    color: #796b5e;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+}

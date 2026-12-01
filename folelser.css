@@ -1,0 +1,280 @@
+:root {
+    --papirbeige: #DFD5C5;
+    --mork-brungra: #403A35;
+    --stovet-brun: #7F6B61;
+    --bronse: #A78A60;
+    --beigegra: #B8AA98;
+    --terrakotta: #7F4336;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--papirbeige);
+    color: var(--mork-brungra);
+    line-height: 1.6;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.navbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 75px;
+    padding: 12px 20px;
+    background-color: var(--papirbeige);
+    border-bottom: 1px solid var(--beigegra);
+}
+
+.hjem-knapp {
+    position: absolute;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border: 1px solid var(--terrakotta);
+    border-radius: 30px;
+    color: var(--terrakotta);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.hjem-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.hjem-knapp:hover {
+    background-color: var(--terrakotta);
+    color: var(--papirbeige);
+    transform: translateY(-2px);
+}
+
+.nav-lenker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-left: 120px;
+}
+
+.nav-lenker a {
+    position: relative;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: var(--mork-brungra);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-lenker a:hover {
+    color: var(--terrakotta);
+}
+
+main {
+    width: 88%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.intro {
+    max-width: 720px;
+    margin: 55px auto 40px;
+    text-align: center;
+}
+
+.overskrift {
+    margin-bottom: 8px;
+    color: var(--terrakotta);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.intro h1 {
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+.title-line {
+    display: block;
+    width: 90px;
+    height: 4px;
+    margin: 18px auto;
+    border-radius: 10px;
+    background-color: var(--terrakotta);
+}
+
+.introduksjon {
+    color: var(--stovet-brun);
+    font-size: 18px;
+}
+/* KI hjalp meg med align-items: stretch, for at bildene ble like store */
+.kunstverk {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 28px;
+    padding: 25px 0;
+}
+
+.seksjonsoverskrift {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.kunstverk article {
+    position: relative;
+    padding: 15px;
+    border: 2px solid var(--beigegra);
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.24);
+    transition:
+        transform 300ms ease,
+        border 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.kunstverk article h3 {
+    margin-bottom: 12px;
+    font-size: 23px;
+    text-align: center;
+}
+
+.bilde {
+    height: 300px;
+    overflow: hidden;
+    border: 4px solid var(--bronse);
+    border-radius: 12px;
+    background-color: var(--beigegra);
+    transition: border 300ms ease;
+}
+
+.bilde img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 350ms ease;
+}
+
+.forklaring {
+    margin-top: 12px;
+}
+
+.forklaring h4 {
+    margin-bottom: 6px;
+    color: var(--terrakotta);
+    font-size: 18px;
+}
+
+.forklaring p {
+    color: var(--stovet-brun);
+}
+
+.kunstverk article:hover {
+    z-index: 1;
+    transform: scale(1.04);
+    border: 2px solid var(--terrakotta);
+    box-shadow: 0 10px 24px rgba(64, 58, 53, 0.18);
+}
+
+.kunstverk article:hover .bilde {
+    border: 4px solid var(--terrakotta);
+}
+
+.kunstverk article:hover .bilde img {
+    transform: scale(1.06);
+}
+
+.instruksjon {
+    margin: 5px 0 45px;
+    color: var(--stovet-brun);
+    font-size: 14px;
+    text-align: center;
+}
+
+.sporsmal {
+    max-width: 760px;
+    margin: 0 auto 40px;
+    padding: 25px 30px;
+    border-left: 5px solid var(--bronse);
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.sporsmal h2 {
+    margin-bottom: 8px;
+}
+
+.neste-side {
+    display: flex;
+    justify-content: flex-end;
+    margin: 25px 0 30px;
+}
+/* KI har hjulpet med linje nr 248, med å ikke få understrek */
+.next-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border: 1px solid var(--terrakotta);
+    border-radius: 30px;
+    background-color: var(--terrakotta);
+    color: var(--papirbeige);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.next-button:hover {
+    animation: knapp-hover 0.3s ease forwards;
+}
+
+@keyframes knapp-hover {
+    from {
+        transform: translateY(0);
+        background-color: var(--terrakotta);
+        color: var(--papirbeige);
+    }
+
+    to {
+        transform: translateY(-3px);
+        background-color: var(--papirbeige);
+        color: var(--terrakotta);
+    }
+}
+
+footer {
+    max-width: 1150px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 20px auto 0;
+    padding-top: 15px;
+    border-top: 1px solid var(--beigegra);
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
